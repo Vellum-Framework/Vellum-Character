@@ -1,5 +1,5 @@
 local VellumCharacterConfig = {
-    maxCharacters = 2
+    maxCharacters = 5
 }
 
 return VellumCharacterConfig
