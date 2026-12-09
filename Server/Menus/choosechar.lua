@@ -1,8 +1,8 @@
 local config = require("gamemodes.Vellum-Framework.Vellum-Character.config")
-local vellumMenu = Vellum.GetAPI("Vellum-Menu")
 local allCharacterElementIds, chooseCharMenu = {}, {}
 
 function chooseCharMenu.ChooseCharMenu(pid, steamid)
+    local vellumMenu = Vellum.GetAPI("Vellum-Menu")
     local db = Vellum.Database.GetDBHandle()
     local chooseMenu
     db:Query("SELECT * FROM characters WHERE steam_id = @steamid", { steamid = steamid }, function (rows, err)

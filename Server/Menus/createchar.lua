@@ -1,8 +1,8 @@
 local config = require("gamemodes.Vellum-Framework.Vellum-Character.config")
-local vellumMenu = Vellum.GetAPI("Vellum-Menu")
 local allCharacterElementIds, createCharMenu = {}, {}
 
 function createCharMenu.CreateChar(playerData)
+    local vellumMenu = Vellum.GetAPI("Vellum-Menu")
     local createMenu
     createMenu = {
         menuid = "Vellum-Character:CreateCharacter",
@@ -20,18 +20,28 @@ function createCharMenu.CreateChar(playerData)
                 type = "header",
                 data = { value = "Create A New Character" }
             },
-            --[[Keeping this here temp just for example styling{
-                elementId = "TestButton",
-                type = "button",
-                data = { value = "2", containerDivStyle = "display: flex; justify-content: center; align-items: center;", elementStyle = "width: 30%;" } -- Every element can use the containerDivStyle
+            {
+                elementId = "FirstNameInput",
+                type = "input",
+                data = {
+                    value = "",
+                    placeholder = "Enter Characters First Name"
+                }
             },
             {
-                elementId = "ChooseCharGrid",
-                type = "grid",
+                elementId = "LastNameInput",
+                type = "input",
                 data = {
-                    grids = {}
+                    value = "",
+                    placeholder = "Enter Characters Last Name"
                 }
-            }]]
+            },
+            {
+                elementId = "ConfirmCharBaseInfo",
+                type = "button",
+                data = { value = "Confirm" }
+
+            }
         }
     }
 

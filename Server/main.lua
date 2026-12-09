@@ -24,8 +24,15 @@ Vellum.Loader.AsyncJobs.RunAsync(function()
             --Vellum.Print.DumpTable(payload)
         elseif decodedPayload.menuId == "Vellum-Character:CreateCharacter" then
             Vellum.Print.DumpTable(decodedPayload)
+            --Vellum.Print.DumpTable(decodedPayload)
             if decodedPayload.closed then
-                createCharMenu.CreateChar(Vellum.Players.GetPlayerInfo(pid))
+                chooseCharMenu.ChooseCharMenu(Vellum.Players.GetPlayerInfo(pid).PID, Vellum.Players.GetPlayerInfo(pid).SteamID)
+            else
+                for k, v in ipairs(decodedPayload.activePage) do
+                    if v.elementId == "FirstNameInput" then
+                        Log(v.data.value)
+                    end
+                end
             end
         end
     end)
